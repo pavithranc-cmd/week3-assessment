@@ -11,14 +11,14 @@ cd ../task2; python task2_semantic_search.py
 cd ../task3; python task3_tokens_cost_temperature.py   # ~3-5 min on CPU
 ```
 
-**Demo in one command** (Windows PowerShell, from this folder):
+**Demo in one command** (works from any folder, no script-policy errors):
 
 ```
-.\run_all.ps1                                  # every task, Task 3 in full
-.\run_all.ps1 -Quick -PriceIn 0.15 -PriceOut 0.60   # trainer's prices, skip the slow LLM runs
+& "C:\New folder\week3-assessment\run_all.cmd"                                    # every task, Task 3 in full
+& "C:\New folder\week3-assessment\run_all.cmd" -Quick -PriceIn 0.15 -PriceOut 0.60  # trainer's prices, fast
 ```
 
-`-Quick` runs Task 3 parts 1-2 live and leaves the saved temperature/hallucination results in `task3/task3_results.md` untouched. If PowerShell blocks the script, run `powershell -ExecutionPolicy Bypass -File .\run_all.ps1`.
+`-Quick` runs Task 3 parts 1-2 live and leaves the saved temperature/hallucination results in `task3/task3_results.md` untouched. `run_all.cmd` calls `run_all.ps1` with a one-off execution-policy bypass, so the system setting stays the same.
 
 | Folder | Files | Result file |
 |---|---|---|

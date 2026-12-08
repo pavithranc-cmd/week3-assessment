@@ -11,6 +11,9 @@ param(
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 $env:HF_HUB_OFFLINE = "1"          # models are already cached; no network needed
+$env:HF_HUB_VERBOSITY = "error"    # hide the harmless "Could not reach the Hub" notice
+$env:TRANSFORMERS_VERBOSITY = "error"
+$env:HF_HUB_DISABLE_PROGRESS_BARS = "1"
 
 function Invoke-Task($folder, $script, $extra) {
     Write-Host "`n==================== $folder ====================" -ForegroundColor Cyan
