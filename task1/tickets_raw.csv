@@ -1,0 +1,47 @@
+ticket_id,text,category,priority
+T001,I was charged twice for my subscription payment this month,Billing,High
+T002,The app crashes with an error every time I open the reports page,Technical,High
+T003,I cannot log in to my account even with the correct password,Account,High
+T004,Please send me the invoice for March,billing,Low
+T005,Error 500 when uploading a file larger than 10 MB,Technical,Medium
+T006,"Please reset my password, the reset link has expired",ACCOUNT,Medium
+T007,My credit card payment failed but money was deducted,Billing,High
+T008,The website is very slow and the page does not load since yesterday,technical,Medium
+T009,How do I change the email address on my account profile,Account,Low
+T010,How do I get a refund of my payment for the annual plan,BILLING,Medium
+T011,Sync between the mobile app and desktop is not working,Technical,
+T012,My account got locked after too many login attempts,account,High
+T013,I WAS CHARGED TWICE for my subscription payment this month,billing,High
+T014,Why is there an extra GST charge on my invoice,Billing,Medium
+T015,Export to Excel gives a blank file and an error,TECHNICAL,Low
+T016,I want to delete my account and all my data,Account,Medium
+T017,,Billing,High
+T018,Update the billing address on my invoices,Billing,Low
+T019,Push notifications stopped working after the latest app update,Technical,Medium
+T020,Add a new user to our company account,Account,Low
+T021,The app crashes with an error every time I open the reports page,Technical,High
+T022,I want to switch my billing from monthly to yearly,billing,Low
+T023,The dashboard page is not loading in Chrome,Technical,Medium
+T024,Two-factor authentication code is not arriving on my phone,Account,High
+T025,The discount coupon was not applied to my payment,Billing,
+T026,API requests return a timeout error,technical,High
+T027,  i cannot log in to my account even with the correct password ,account,High
+T028,My bank shows a charge on my card that I did not authorise,Billing,High
+T029,I get a white screen and the app freezes after clicking submit,Technical,Medium
+T030,Change the account owner to my colleague,Account,Low
+T031,My invoice shows the wrong company name,,Medium
+T032,Can I pay the invoice by bank transfer instead of card,Billing,Low
+T033,Search is not working and the page shows old records,Technical,Medium
+T034,I did not receive the verification email to activate my account,ACCOUNT,Medium
+T035,Please send me the invoice for March,Billing,Low
+T036,The amount charged does not match the price on the invoice,Billing,Medium
+T037,The Slack integration keeps crashing and disconnecting,Technical,
+T038,How can I update my username and password,Account,Low
+T039,The Website Is Very Slow And The Page Does Not Load Since Yesterday,Technical,Medium
+T040,Cancel the auto renewal payment and refund the charge,Billing,Medium
+T041,The page shows an error when I try to download my invoice,Technical,Medium
+T042,,,Low
+T043,Remove login access for a user who left the company,Account,Medium
+T044,I need a copy of all payment invoices for tax filing,Billing,Low
+T045,Images are not loading in the email templates,Technical,Low
+T046,I was billed after I closed my account last week,Billing,Medium
