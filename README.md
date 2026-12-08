@@ -26,6 +26,7 @@ cd ../task3; python task3_tokens_cost_temperature.py   # ~3-5 min on CPU
 | `task2/` | `task2_semantic_search.py` | `task2_results.md` |
 | `task3/` | `llm_client.py`, `task3_tokens_cost_temperature.py` | `task3_results.md` |
 | `task4/` | `decision_table.md`, `proposal.md`, `presentation_script.md` | - |
+| (root) | [`DEMO_RUNBOOK.md`](DEMO_RUNBOOK.md): live demo steps, what to say, backup plan, likely questions | - |
 
 ---
 
