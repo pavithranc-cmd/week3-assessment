@@ -11,6 +11,15 @@ cd ../task2; python task2_semantic_search.py
 cd ../task3; python task3_tokens_cost_temperature.py   # ~3-5 min on CPU
 ```
 
+**Demo in one command** (Windows PowerShell, from this folder):
+
+```
+.\run_all.ps1                                  # every task, Task 3 in full
+.\run_all.ps1 -Quick -PriceIn 0.15 -PriceOut 0.60   # trainer's prices, skip the slow LLM runs
+```
+
+`-Quick` runs Task 3 parts 1-2 live and leaves the saved temperature/hallucination results in `task3/task3_results.md` untouched. If PowerShell blocks the script, run `powershell -ExecutionPolicy Bypass -File .\run_all.ps1`.
+
 | Folder | Files | Result file |
 |---|---|---|
 | `task1/` | `tickets_raw.csv`, `task1_audit_and_model.py` → `tickets_clean.csv` | `task1_results.md` |
@@ -104,16 +113,16 @@ English is close to the "~0.75 words per token" rule. Tamil costs about 10 token
 | gpt-4o-mini ($0.15 / $0.60) | **$3.24** | $0.00036 |
 | gpt-4o ($2.50 / $10.00) | **$54.00** | $0.006 |
 
-⚠️ These are example list prices. **Replace `PRICES` in the script with the trainer's prices** and re-run. Output is 20% of the tokens but 50% of the cost.
+⚠️ These are example list prices. Add the trainer's prices with `--price-in X --price-out Y` (USD per 1M tokens). They appear as the first row, and the example rows stay for comparison. Output is 20% of the tokens but 50% of the cost.
 
 **Temperature** (same prompt, 5 runs each)
 
 | | Temperature 0 | Temperature 1.0 |
 |---|---|---|
 | Unique outputs | 1 of 5 (identical) | 5 of 5 |
-| Avg word overlap between runs | 1.00 | 0.23 |
+| Avg word overlap between runs | 1.00 | 0.15 |
 
-Temperature 0 is greedy decoding: it always picks the most likely token, so the output is repeatable. Temperature 1.0 is creative but less reliable: one run drifted into Chinese mid-sentence, and another produced "invaluable dimension". Use 0 for factual or extraction tasks and higher values for brainstorming.
+Temperature 0 is greedy decoding: it always picks the most likely token, so the output is repeatable. It produced the same sentence in two separate program runs too. Temperature 1.0 is creative but less reliable, and its samples change on every run. In the saved run, one output said "Welcome to Alibaba Cloud" (the model maker's name leaking in) and another invented "firehose workflows". In an earlier run, one output drifted into Chinese mid-sentence. Use 0 for factual or extraction tasks and higher values for brainstorming.
 
 **Hallucination** (made-up institute and made-up paper, temperature 0)
 
