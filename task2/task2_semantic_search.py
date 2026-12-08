@@ -133,6 +133,7 @@ def main():
             print(f"  semantic: {s:.3f}  {t}")
     lines += ["", f"Top-1 correct: keyword {score['keyword']}/{len(QUERIES)}, "
               f"semantic {score['semantic']}/{len(QUERIES)}"]
+    print("\n" + lines[-1])
 
     lines += ["", "## Two queries where semantic search wins, and why", ""]
     for i, q in enumerate(WIN_EXAMPLES, 1):
@@ -145,7 +146,6 @@ def main():
               "\"how much time off can I take\" picked the notice-period FAQ (0.35) over casual "
               "leave (0.18). Low scores mean low confidence: in production, set a threshold of "
               "about 0.4 and ask the user to rephrase, or combine keyword and semantic search."]
-    print("\n" + lines[-1])
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"\nWrote {REPORT.name}")
 

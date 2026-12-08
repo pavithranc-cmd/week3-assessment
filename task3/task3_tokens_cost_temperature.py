@@ -68,8 +68,8 @@ def token_table():
 # are the prices from the Week 3 Day 2 tokens-and-cost exercise (gpt-4o-mini / gpt-4o list
 # prices; real prices change often). Other prices: --price-in / --price-out.
 EXAMPLE_PRICES = {
-    "gpt-4o-mini (example)": (0.15, 0.60),
-    "gpt-4o (example)": (2.50, 10.00),
+    "gpt-4o-mini (Day 2 price)": (0.15, 0.60),
+    "gpt-4o (Day 2 price)": (2.50, 10.00),
 }
 PRICES = dict(EXAMPLE_PRICES)
 CHATS_PER_DAY, DAYS, IN_TOK, OUT_TOK = 300, 30, 1200, 300

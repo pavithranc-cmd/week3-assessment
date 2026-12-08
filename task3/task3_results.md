@@ -19,10 +19,10 @@ Rule of thumb is about 0.75 words per token for English. It holds for plain Engl
 
 | Model | Price in / out (USD per 1M) | Input cost | Output cost | Monthly total | Per chat |
 |---|---|---|---|---|---|
-| gpt-4o-mini (example) | $0.15 / $0.6 | $1.62 | $1.62 | **$3.24** | $0.00036 |
-| gpt-4o (example) | $2.5 / $10.0 | $27.00 | $27.00 | **$54.00** | $0.00600 |
+| gpt-4o-mini (Day 2 price) | $0.15 / $0.6 | $1.62 | $1.62 | **$3.24** | $0.00036 |
+| gpt-4o (Day 2 price) | $2.5 / $10.0 | $27.00 | $27.00 | **$54.00** | $0.00600 |
 
-For gpt-4o-mini (example): output tokens are 20% of the volume but cost 4.0x more per token, so they are 50% of the bill. Cutting the system prompt / retrieved context (input) and capping answer length (output) are the two main levers.
+For gpt-4o-mini (Day 2 price): output tokens are 20% of the volume but cost 4.0x more per token, so they are 50% of the bill. Cutting the system prompt / retrieved context (input) and capping answer length (output) are the two main levers.
 
 ## 3. Temperature: same prompt, 5 runs each
 
