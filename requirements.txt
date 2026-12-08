@@ -1,0 +1,9 @@
+pandas
+numpy
+scikit-learn
+sentence-transformers
+tiktoken
+transformers
+torch
+# optional: only if you use an API instead of the local model in Task 3
+# openai
