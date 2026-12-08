@@ -19,10 +19,10 @@ Rule of thumb is about 0.75 words per token for English. It holds for plain Engl
 
 | Model | Price in / out (USD per 1M) | Input cost | Output cost | Monthly total | Per chat |
 |---|---|---|---|---|---|
-| gpt-4o-mini | $0.15 / $0.6 | $1.62 | $1.62 | **$3.24** | $0.00036 |
-| gpt-4o | $2.5 / $10.0 | $27.00 | $27.00 | **$54.00** | $0.00600 |
+| gpt-4o-mini (example) | $0.15 / $0.6 | $1.62 | $1.62 | **$3.24** | $0.00036 |
+| gpt-4o (example) | $2.5 / $10.0 | $27.00 | $27.00 | **$54.00** | $0.00600 |
 
-Output tokens are only 20% of the volume but cost 4x more per token, so they are half the bill. Cutting the system prompt / retrieved context (input) and capping answer length (output) are the two main levers.
+For gpt-4o-mini (example): output tokens are 20% of the volume but cost 4.0x more per token, so they are 50% of the bill. Cutting the system prompt / retrieved context (input) and capping answer length (output) are the two main levers.
 
 ## 3. Temperature: same prompt, 5 runs each
 
@@ -30,16 +30,16 @@ Prompt: *Write a one-sentence welcome message for a company's HR helpdesk chatbo
 
 | Run | Temperature 0 | Temperature 1.0 |
 |---|---|---|
-| 1 | Welcome to the HR Helpdesk chatbot, where you can get help with your questions and concerns, and receive personalized support tailored to your needs. | Welcome to our dedicated HR helpdesk chatbot, where you can get personalized assistance with your HR questions and concerns, 24/7. |
-| 2 | Welcome to the HR Helpdesk chatbot, where you can get help with your questions and concerns, and receive personalized support tailored to your needs. | Welcome to our human resources helpdesk chatbot, where we're here to support your employees and answer any questions or concerns you might have! |
-| 3 | Welcome to the HR Helpdesk chatbot, where you can get help with your questions and concerns, and receive personalized support tailored to your needs. | Welcome to our HR support system, where our dedicated chatbot can answer your questions, schedule appointments, and assist with complex HR queries, providing 24/7 support for your team. |
-| 4 | Welcome to the HR Helpdesk chatbot, where you can get help with your questions and concerns, and receive personalized support tailored to your needs. | Welcome to your personal HR support hub, where you can get reliable and instant help for anything HR-related, from managing employee benefits to resolving HR-related queries to advanced让您. This one sentence encapsulates the key purpose and utility of an HR helpdesk chat |
-| 5 | Welcome to the HR Helpdesk chatbot, where you can get help with your questions and concerns, and receive personalized support tailored to your needs. | Welcome to the invaluable dimension of our HR helpdesk chatbot, your trusted companion for any HR queries or inquiries you might have! |
+| 1 | Welcome to the HR Helpdesk chatbot, where you can get help with your questions and concerns, and receive personalized support tailored to your needs. | Welcome to your next instinctive chatbot interaction with the HR Helpdesk, where you can get expert guidance, create backups, and plan your next steps in firehose workflows. |
+| 2 | Welcome to the HR Helpdesk chatbot, where you can get help with your questions and concerns, and receive personalized support tailored to your needs. | "Welcome to our team, here to assist you on every step of the way!" |
+| 3 | Welcome to the HR Helpdesk chatbot, where you can get help with your questions and concerns, and receive personalized support tailored to your needs. | Welcome to the HR helpdesk chatbot, your one-stop resource for any HR questions or concerns you may have, providing instant, personalized support from our top experts. |
+| 4 | Welcome to the HR Helpdesk chatbot, where you can get help with your questions and concerns, and receive personalized support tailored to your needs. | Welcome to our Human Resources Helpdesk, where our expert chatbot assists you with field calls or emails designed to improve your recruitment and engagement experience. |
+| 5 | Welcome to the HR Helpdesk chatbot, where you can get help with your questions and concerns, and receive personalized support tailored to your needs. | Welcome to Alibaba Cloud, where your HR helpdesk chatbot is here to assist you with all your HR-related queries and concerns, whether you're looking for a quick answer or need guidance on how to better manage your team. |
 
 | Measure | Temperature 0 | Temperature 1.0 |
 |---|---|---|
 | Unique outputs (of 5) | 1 | 5 |
-| Avg word overlap between runs (Jaccard) | 1.00 | 0.23 |
+| Avg word overlap between runs (Jaccard) | 1.00 | 0.15 |
 
 ## 4. Hallucination: made-up facts (temperature 0)
 

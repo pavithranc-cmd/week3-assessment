@@ -6,7 +6,13 @@
 4. A made-up fact asked with and without "say I don't know if unsure".
 
 Run:  python task3_tokens_cost_temperature.py   (writes task3_results.md)
+
+Trainer's prices (USD per 1M tokens) without editing the code:
+      python task3_tokens_cost_temperature.py --price-in 0.15 --price-out 0.60 --model "trainer model"
+Quick demo of parts 1-2 only (skips the slow LLM runs, keeps the saved results file):
+      python task3_tokens_cost_temperature.py --skip-llm --price-in 0.15 --price-out 0.60
 """
+import argparse
 import json
 from itertools import combinations
 from pathlib import Path
@@ -58,12 +64,13 @@ def token_table():
 
 
 # ------------------------------------------------------------------ 2. cost
-# USD per 1M tokens. REPLACE with the prices your trainer gave - these are example list
-# prices used during the week (gpt-4o-mini / gpt-4o) and change often.
-PRICES = {
-    "gpt-4o-mini": (0.15, 0.60),
-    "gpt-4o": (2.50, 10.00),
+# USD per 1M tokens. Example list prices used during the week (gpt-4o-mini / gpt-4o);
+# they change often. Pass the trainer's prices with --price-in / --price-out.
+EXAMPLE_PRICES = {
+    "gpt-4o-mini (example)": (0.15, 0.60),
+    "gpt-4o (example)": (2.50, 10.00),
 }
+PRICES = dict(EXAMPLE_PRICES)
 CHATS_PER_DAY, DAYS, IN_TOK, OUT_TOK = 300, 30, 1200, 300
 
 
@@ -82,9 +89,12 @@ def cost_table():
         per = (IN_TOK * pin + OUT_TOK * pout) / 1e6
         say(f"| {m} | ${pin} / ${pout} | ${ci:,.2f} | ${co:,.2f} | **${ci + co:,.2f}** | ${per:.5f} |")
     say("")
-    say("Output tokens are only 20% of the volume but cost 4x more per token, so they are half "
-        "the bill. Cutting the system prompt / retrieved context (input) and capping answer "
-        "length (output) are the two main levers.")
+    name, (pin, pout) = next(iter(PRICES.items()))
+    share_out = tout * pout / (tin * pin + tout * pout)
+    say(f"For {name}: output tokens are {tout / (tin + tout):.0%} of the volume but cost "
+        f"{pout / pin:.1f}x more per token, so they are {share_out:.0%} of the bill. Cutting the "
+        "system prompt / retrieved context (input) and capping answer length (output) are the "
+        "two main levers.")
     say("")
 
 
@@ -144,12 +154,30 @@ def hallucination_test():
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--price-in", type=float, help="trainer's input price, USD per 1M tokens")
+    ap.add_argument("--price-out", type=float, help="trainer's output price, USD per 1M tokens")
+    ap.add_argument("--model", default="trainer's model", help="label for the price row")
+    ap.add_argument("--skip-llm", action="store_true",
+                    help="only parts 1-2 (fast); does not overwrite task3_results.md")
+    args = ap.parse_args()
+    if (args.price_in is None) != (args.price_out is None):
+        ap.error("give both --price-in and --price-out")
+    if args.price_in is not None:
+        # the trainer's price goes first; example prices stay for comparison
+        PRICES.clear()
+        PRICES[args.model] = (args.price_in, args.price_out)
+        PRICES.update(EXAMPLE_PRICES)
+
     say("# Task 3 results - Tokens, Cost, Temperature and Hallucination")
     say("")
     say(f"LLM backend for parts 3-4: {backend_name()}")
     say("")
     token_table()
     cost_table()
+    if args.skip_llm:
+        print("\n--skip-llm: parts 3-4 not re-run; see the saved task3_results.md")
+        return
     temperature_test()
     hallucination_test()
     REPORT.write_text("\n".join(out) + "\n", encoding="utf-8")
