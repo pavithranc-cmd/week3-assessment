@@ -51,6 +51,18 @@ EXPECTED = {
     "how much time off can I take": FAQS[0][1],
 }
 
+# The 2 required "semantic wins" examples, with the explanation shown in the results.
+WIN_EXAMPLES = {
+    "when is salary credited": (
+        "Keyword search can only match the shared word 'salary', so it picked the FAQ about a "
+        "wrong salary. The embedding model has learned that salary ~ pay and credited ~ "
+        "deposited in my bank, so the two sentences point in nearly the same direction."),
+    "work from home rules": (
+        "There is no word in common with 'What is the policy for working remotely?', so "
+        "keyword search finds nothing. In embedding space 'work from home' ~ 'working "
+        "remotely' and 'rules' ~ 'policy': meaning, not spelling, decides the match."),
+}
+
 STOPWORDS = {
     "a", "an", "the", "i", "my", "me", "is", "am", "are", "do", "does", "how", "what",
     "when", "which", "who", "on", "in", "of", "for", "to", "if", "can", "from", "per",
@@ -121,6 +133,18 @@ def main():
             print(f"  semantic: {s:.3f}  {t}")
     lines += ["", f"Top-1 correct: keyword {score['keyword']}/{len(QUERIES)}, "
               f"semantic {score['semantic']}/{len(QUERIES)}"]
+
+    lines += ["", "## Two queries where semantic search wins, and why", ""]
+    for i, q in enumerate(WIN_EXAMPLES, 1):
+        kw = keyword_search(q)
+        sem = semantic_search(q, top_k=1)[0]
+        kw_txt = f"'{kw[0][0]}' (wrong)" if kw else "nothing"
+        lines.append(f"{i}. **\"{q}\"**: keyword search returned {kw_txt}; semantic search "
+                     f"returned '{sem[0]}' (cosine {sem[1]}). {WIN_EXAMPLES[q]}")
+    lines += ["", "## Where it fails", "",
+              "\"how much time off can I take\" picked the notice-period FAQ (0.35) over casual "
+              "leave (0.18). Low scores mean low confidence: in production, set a threshold of "
+              "about 0.4 and ask the user to rephrase, or combine keyword and semantic search."]
     print("\n" + lines[-1])
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"\nWrote {REPORT.name}")

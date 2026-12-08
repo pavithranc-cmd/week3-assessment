@@ -126,3 +126,11 @@ Cluster purity 0.68 | adjusted Rand index 0.23 (1 = perfect, 0 = random)
 - cluster 1 top words: account, change, email, log, correct, delete
 - cluster 2 top words: invoice, charge, bank, card, march, send
 
+**Clusters vs real categories (3 lines):**
+
+1. Cluster 0 (24 tickets) is a mixed Technical group: 13 of 24 tickets (54%) are Technical.
+2. Cluster 1 (8 tickets) is a clean Account group: 7 of 8 tickets (88%) are Account.
+3. Cluster 2 (6 tickets) is a clean Billing group: 6 of 6 tickets (100%) are Billing.
+
+KMeans groups tickets by shared words, not by which team should handle them, so only the clusters with very distinctive words (invoice/charge, account/log in) line up with a category. The labels in the supervised model are what make the split useful.
+

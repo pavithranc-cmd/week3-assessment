@@ -65,7 +65,7 @@ The test set has only 8 tickets, so one ticket is worth 12.5 points of accuracy.
 
 **KMeans (k=3, no labels)**
 - The clusters only partly match the categories: purity 0.68, adjusted Rand index 0.23.
-- One cluster is clean Billing (invoice, charge, card) and one is mostly Account (account, email, log). The third is a mixed cluster of 24 tickets built around generic words like "page", "error", "update".
+- One cluster is 100% Billing (invoice, charge, card) and one is 88% Account (account, email, log). The third is a mixed cluster of 24 tickets, 54% Technical, built around generic words like "page", "error", "update".
 - KMeans groups by shared words, not by what the business cares about. Labels are what turn "similar wording" into "the right team", which is why the supervised model is far better here.
 
 **Lesson about data requirements.** My first version of the data (kept as `tickets_raw_v1_sparse.csv` / `task1_results_v1_sparse.md`) had almost no repeated words between tickets. The same pipeline scored only **0.62**, and cross-validation also gave 0.61. Real tickets reuse domain words ("invoice", "payment", "log in", "error"), so I rewrote the texts to read like real tickets. I didn't change the model or the split. With 30 training examples, the model can only learn words it has seen several times. More data matters more than a better algorithm here.
@@ -141,5 +141,6 @@ The model answers fluently and confidently about things that don't exist. Giving
   - **Classic forecasting** for sales, compared against a baseline.
   - **Embeddings as a sorting aid** for resumes; a human decides and the system never auto-rejects.
   - **RAG** for contract Q&A.
-- [task4/proposal.md](task4/proposal.md): 1-page proposal for contract Q&A. Covers the approach, data requirements, metrics with targets (≥ 90% correct on 50 gold questions, ≥ 9/10 "Not found" on trick questions), a 3-week estimate and trade-offs, plus the "Why not just ask ChatGPT?" answer.
+- [task4/proposal.md](task4/proposal.md): 1-page proposal for contract Q&A. Covers the approach, data requirements, metrics with targets (≥ 90% correct on 50 gold questions, ≥ 9/10 "Not found" on trick questions), a 3-week estimate and trade-offs (about 480 words).
+- "Why not just ask ChatGPT?" is answered in [task4/presentation_script.md](task4/presentation_script.md) and on the last slide of the deck.
 - [task4/presentation_script.md](task4/presentation_script.md): timed 3-minute talk track.

@@ -225,6 +225,19 @@ def main():
         top = terms[np.argsort(km.cluster_centers_[c])[::-1][:6]]
         say(f"- cluster {c} top words: {', '.join(top)}")
     say("")
+    say("**Clusters vs real categories (3 lines):**")
+    say("")
+    for c in ct.index:
+        row = ct.loc[c]
+        main, share = row.idxmax(), row.max() / row.sum()
+        kind = "a clean" if share >= 0.85 else ("a mostly" if share >= 0.6 else "a mixed")
+        say(f"{c + 1}. Cluster {c} ({row.sum()} tickets) is {kind} {main} group: "
+            f"{row.max()} of {row.sum()} tickets ({share:.0%}) are {main}.")
+    say("")
+    say("KMeans groups tickets by shared words, not by which team should handle them, so only "
+        "the clusters with very distinctive words (invoice/charge, account/log in) line up with "
+        "a category. The labels in the supervised model are what make the split useful.")
+    say("")
 
     REPORT.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"\nWrote {CLEAN.name} and {REPORT.name}")
