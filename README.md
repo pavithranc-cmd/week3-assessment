@@ -114,7 +114,7 @@ English is close to the "~0.75 words per token" rule. Tamil costs about 10 token
 | gpt-4o-mini ($0.15 / $0.60) | **$3.24** | $0.00036 |
 | gpt-4o ($2.50 / $10.00) | **$54.00** | $0.006 |
 
-⚠️ These are example list prices. Add the trainer's prices with `--price-in X --price-out Y` (USD per 1M tokens). They appear as the first row, and the example rows stay for comparison. Output is 20% of the tokens but 50% of the cost.
+**Prices:** the trainer said to use any prices or those from a previous document, so these are the prices from the Week 3 Day 2 tokens-and-cost exercise (gpt-4o-mini and gpt-4o list prices). To try other prices, add `--price-in X --price-out Y` (USD per 1M tokens); they appear as the first row, and these rows stay for comparison. Output is 20% of the tokens but 50% of the cost.
 
 **Temperature** (same prompt, 5 runs each)
 

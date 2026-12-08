@@ -64,8 +64,9 @@ def token_table():
 
 
 # ------------------------------------------------------------------ 2. cost
-# USD per 1M tokens. Example list prices used during the week (gpt-4o-mini / gpt-4o);
-# they change often. Pass the trainer's prices with --price-in / --price-out.
+# USD per 1M tokens. The trainer said to use any prices or a previous document, so these
+# are the prices from the Week 3 Day 2 tokens-and-cost exercise (gpt-4o-mini / gpt-4o list
+# prices; real prices change often). Other prices: --price-in / --price-out.
 EXAMPLE_PRICES = {
     "gpt-4o-mini (example)": (0.15, 0.60),
     "gpt-4o (example)": (2.50, 10.00),
